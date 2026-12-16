@@ -29,7 +29,9 @@ public class CheckOrderHandler(ILogger<CheckOrderHandler> logger) : IExternalTas
     public Task<IExecutionResult> HandleAsync(ExternalTask externalTask, CancellationToken cancellationToken)
     {
         // Variables arrive typed. A number sent without a type is stored by the engine as Integer or Double.
-        var amount = externalTask.Variables["amount"] switch
+        // A missing variable is handled as an invalid amount (for example a process started from Cockpit without it).
+        externalTask.Variables.TryGetValue("amount", out var variable);
+        var amount = variable switch
         {
             DoubleVariable d => d.Value,
             IntegerVariable i => i.Value,

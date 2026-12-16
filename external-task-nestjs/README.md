@@ -15,9 +15,10 @@ is approved (amount of 1000 or less), and the process ends as approved or needs 
 
 ## Requirements
 
-- Node.js 20 or later
+- Node.js 22.12 or later (the client is an ES module that the project loads with `require`, which older versions cannot do)
 - A running OrqueIO engine (2.2.0) with the REST API and Basic authentication.
   By default the application expects `http://localhost:8080/engine-rest` and the user `demo` with the password `demo`.
+  Start the engine first: the application stops at startup if it cannot reach it.
 
 ## Run
 

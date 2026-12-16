@@ -4,7 +4,7 @@
   "description": "OrqueIO external task worker and REST API client, built with NestJS",
   "private": true,
   "license": "Apache-2.0",
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=22.12" },
   "scripts": {
     "build": "nest build",
     "start": "nest start",

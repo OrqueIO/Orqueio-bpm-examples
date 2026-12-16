@@ -55,8 +55,10 @@ public class OrqueioApi(HttpClient http)
 
     public async Task<JsonElement> GetStateAsync(string processInstanceId)
     {
-        var instance = await http.GetFromJsonAsync<JsonElement>($"history/process-instance/{processInstanceId}");
-        var variables = await http.GetFromJsonAsync<JsonElement[]>($"history/variable-instance?processInstanceId={processInstanceId}");
+        // The id comes from the URL of a request: it is escaped so that it stays one path segment or one query value.
+        var id = Uri.EscapeDataString(processInstanceId);
+        var instance = await http.GetFromJsonAsync<JsonElement>($"history/process-instance/{id}");
+        var variables = await http.GetFromJsonAsync<JsonElement[]>($"history/variable-instance?processInstanceId={id}");
         return JsonSerializer.SerializeToElement(new
         {
             processInstanceId,

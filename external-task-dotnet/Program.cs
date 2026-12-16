@@ -36,12 +36,27 @@ await app.Services.GetRequiredService<OrqueioApi>()
     .DeployAsync(Path.Combine(AppContext.BaseDirectory, "processes", "order-check.bpmn"));
 
 // Starts the process "order-check". The worker picks up the external task.
+// A negative amount is accepted on purpose: the worker rejects it and the engine creates an incident,
+// which shows the failure path. A missing or non numeric amount is a bad request.
 app.MapPost("/orders", async (OrderRequest request, OrqueioApi api) =>
-    Results.Ok(new { processInstanceId = await api.StartProcessAsync("order-check", request.Amount) }));
+    request.Amount is { } amount && double.IsFinite(amount)
+        ? Results.Ok(new { processInstanceId = await api.StartProcessAsync("order-check", amount) })
+        : Results.BadRequest(new { error = "\"amount\" must be a number" }));
 
 // Reads the state and the variables of a process instance.
-app.MapGet("/orders/{id}", async (string id, OrqueioApi api) => Results.Ok(await api.GetStateAsync(id)));
+app.MapGet("/orders/{id}", async (string id, OrqueioApi api) =>
+{
+    try
+    {
+        return Results.Ok(await api.GetStateAsync(id));
+    }
+    catch (HttpRequestException e) when (e.StatusCode == System.Net.HttpStatusCode.NotFound)
+    {
+        // The engine answers 404 for an unknown process instance.
+        return Results.NotFound(new { error = $"Process instance {id} not found" });
+    }
+});
 
 app.Run();
 
-record OrderRequest(double Amount);
+record OrderRequest(double? Amount);

@@ -25,6 +25,16 @@ export interface RestVariable {
   type: string;
 }
 
+/** Error for a response of the engine that is not a success. It keeps the HTTP status. */
+export class OrqueioError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+  }
+}
+
 /**
  * Thin wrapper around the OrqueIO REST API (Basic authentication).
  * It uses the fetch built into Node.js, so there is no extra dependency.
@@ -41,7 +51,10 @@ export class OrqueioApiService {
       headers: { Authorization: this.authorization, ...(init.headers ?? {}) },
     });
     if (!response.ok) {
-      throw new Error(`OrqueIO ${init.method ?? 'GET'} ${path} failed: ${response.status} ${await response.text()}`);
+      throw new OrqueioError(
+        `OrqueIO ${init.method ?? 'GET'} ${path} failed: ${response.status} ${await response.text()}`,
+        response.status,
+      );
     }
     return (response.status === 204 ? undefined : await response.json()) as T;
   }
@@ -64,7 +77,7 @@ export class OrqueioApiService {
     processKey: string,
     variables: Record<string, RestVariable>,
   ): Promise<{ id: string; definitionId: string }> {
-    return this.call(`/process-definition/key/${processKey}/start`, {
+    return this.call(`/process-definition/key/${encodeURIComponent(processKey)}/start`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ variables }),
@@ -72,10 +85,11 @@ export class OrqueioApiService {
   }
 
   historicInstance(id: string): Promise<{ id: string; state: string }> {
-    return this.call(`/history/process-instance/${id}`);
+    // The id comes from the URL of a request: it is encoded so that it stays one path segment.
+    return this.call(`/history/process-instance/${encodeURIComponent(id)}`);
   }
 
   historicVariables(id: string): Promise<{ name: string; type: string; value: unknown }[]> {
-    return this.call(`/history/variable-instance?processInstanceId=${id}`);
+    return this.call(`/history/variable-instance?processInstanceId=${encodeURIComponent(id)}`);
   }
 }

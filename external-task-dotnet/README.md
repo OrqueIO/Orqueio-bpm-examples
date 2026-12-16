@@ -21,11 +21,12 @@ It is the same process as in the NestJS example.
 - .NET 10 SDK
 - A running OrqueIO engine (2.2.0) with the REST API and Basic authentication.
   By default the application expects `http://localhost:8080/engine-rest/` and the user `demo` with the password `demo`.
+  Start the engine first: the application stops at startup if it cannot reach it.
 
 ## Run
 
 ```bash
-dotnet run
+dotnet run --urls http://localhost:3000
 ```
 
 Settings, in `appsettings.json` or as environment variables (the double underscore replaces the colon):
@@ -36,8 +37,7 @@ Settings, in `appsettings.json` or as environment variables (the double undersco
 | `Orqueio:User` | `Orqueio__User` | `demo` |
 | `Orqueio:Password` | `Orqueio__Password` | `demo` |
 
-The application listens on the port that ASP.NET Core chooses (see the line "Now listening on" at startup).
-Use `--urls http://localhost:3000` to set it.
+`--urls` sets the port used in the examples below. Without it, ASP.NET Core chooses a port (see the line "Now listening on" at startup).
 
 ## Try it
 

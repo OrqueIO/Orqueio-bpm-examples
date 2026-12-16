@@ -19,6 +19,7 @@ These examples demonstrate best practices for process design, testing, deploymen
 - [External Task Client](#external-task-client)
   - [JavaScript Examples](#javascript-examples)
   - [Spring Boot Integration](#spring-boot-integration)
+  - [Other Languages](#other-languages)
 - [Testing](#testing)
 
 ---
@@ -94,6 +95,15 @@ The **OrqueIO External Task Client** allows you to implement service tasks as ex
 | Example | Description |
 |---------|-------------|
 | [Loan Granting with REST API & Webapp](spring-boot-starter/external-task-client/loan-granting-spring-boot-webapp) | Complete external task client app with UI and REST API |
+
+### Other Languages
+
+External task workers can also be written outside Java. These examples poll the OrqueIO REST API with Basic authentication.
+
+| Example | Description |
+|---------|-------------|
+| [NestJS worker](external-task-nestjs) | External task worker with NestJS and the `camunda-external-task-client-js` client |
+| [.NET 10 worker](external-task-dotnet) | External task worker with .NET 10 and the community `Camunda.Worker` library |
 
 ---
 

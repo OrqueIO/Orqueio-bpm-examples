@@ -13,7 +13,7 @@
       <bpmn:incoming>Flow_1</bpmn:incoming>
       <bpmn:outgoing>Flow_2</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:exclusiveGateway id="Approved" name="Approved?">
+    <bpmn:exclusiveGateway id="Approved" name="Approved?" default="Flow_No">
       <bpmn:incoming>Flow_2</bpmn:incoming>
       <bpmn:outgoing>Flow_Yes</bpmn:outgoing>
       <bpmn:outgoing>Flow_No</bpmn:outgoing>
@@ -29,9 +29,7 @@
     <bpmn:sequenceFlow id="Flow_Yes" name="yes" sourceRef="Approved" targetRef="OrderApproved">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">${approved}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_No" name="no" sourceRef="Approved" targetRef="ManualReview">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">${!approved}</bpmn:conditionExpression>
-    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_No" name="no" sourceRef="Approved" targetRef="ManualReview"/>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_1">
     <bpmndi:BPMNPlane id="Plane_1" bpmnElement="order-check">
@@ -42,8 +40,8 @@
       <bpmndi:BPMNShape id="S_Manual" bpmnElement="ManualReview"><dc:Bounds x="502" y="152" width="36" height="36"/></bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="E_1" bpmnElement="Flow_1"><di:waypoint x="188" y="120"/><di:waypoint x="240" y="120"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_2" bpmnElement="Flow_2"><di:waypoint x="340" y="120"/><di:waypoint x="395" y="120"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="E_Yes" bpmnElement="Flow_Yes"><di:waypoint x="420" y="95"/><di:waypoint x="420" y="70"/><di:waypoint x="502" y="70"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="E_No" bpmnElement="Flow_No"><di:waypoint x="420" y="145"/><di:waypoint x="420" y="170"/><di:waypoint x="502" y="170"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_Yes" bpmnElement="Flow_Yes"><di:waypoint x="420" y="95"/><di:waypoint x="420" y="70"/><di:waypoint x="502" y="70"/><bpmndi:BPMNLabel><dc:Bounds x="450" y="52" width="20" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_No" bpmnElement="Flow_No"><di:waypoint x="420" y="145"/><di:waypoint x="420" y="170"/><di:waypoint x="502" y="170"/><bpmndi:BPMNLabel><dc:Bounds x="455" y="172" width="20" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>

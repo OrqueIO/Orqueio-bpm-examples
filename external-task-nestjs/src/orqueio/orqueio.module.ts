@@ -14,7 +14,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { Module, OnModuleInit } from '@nestjs/common';
+import { Logger, Module, OnModuleInit } from '@nestjs/common';
 import { OrqueioApiService } from './orqueio-api.service';
 import { OrderCheckWorker } from './order-check.worker';
 
@@ -23,12 +23,14 @@ import { OrderCheckWorker } from './order-check.worker';
   exports: [OrqueioApiService],
 })
 export class OrqueioModule implements OnModuleInit {
+  private readonly log = new Logger(OrqueioModule.name);
+
   constructor(private readonly api: OrqueioApiService) {}
 
   /** Checks the connection and deploys the process when the application starts. */
   async onModuleInit() {
     await this.api.engineVersion(); // fails fast if the engine is unreachable or the credentials are wrong
-    console.log('Connected to the OrqueIO REST API');
+    this.log.log('Connected to the OrqueIO REST API');
     await this.api.deploy('order-check.bpmn');
   }
 }

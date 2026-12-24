@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Camunda.Worker" Version="0.16.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="processes\*.bpmn" CopyToOutputDirectory="PreserveNewest" LinkBase="processes" />
+  </ItemGroup>
+
+</Project>

@@ -19,9 +19,23 @@ It is the same process as in the NestJS example.
 ## Requirements
 
 - .NET 10 SDK
-- A running OrqueIO engine (2.2.0) with the REST API and Basic authentication.
+- A running OrqueIO engine (2.1.1 or 2.2.0) with the REST API and Basic authentication, see below.
   By default the application expects `http://localhost:8080/engine-rest/` and the user `demo` with the password `demo`.
   Start the engine first: the application stops at startup if it cannot reach it.
+
+### The OrqueIO engine
+
+The worker talks to the engine through its REST API. The OrqueIO example you run must have the REST starter as a dependency, otherwise the REST API is not available:
+
+```xml
+<dependency>
+    <groupId>io.orqueio.bpm.springboot</groupId>
+    <artifactId>orqueio-bpm-spring-boot-starter-rest</artifactId>
+    <version>${version.orqueio}</version>
+</dependency>
+```
+
+The `spring-boot-starter/example-invoice` example of this repository already has it. It listens on port 18080 with the user `demo` and the password `demo`, so start this application with `Orqueio__BaseUrl=http://localhost:18080/engine-rest/`.
 
 ## Run
 
@@ -66,7 +80,7 @@ and the engine creates an incident that you can see in Cockpit.
 ## Good to know
 
 - Camunda.Worker is a community library (MIT license), not maintained by OrqueIO. The latest version on NuGet,
-  0.16.0 (February 2025), targets .NET 8 and .NET 9. It runs on .NET 10 and works with OrqueIO 2.2.0.
+  0.16.0 (February 2025), targets .NET 8 and .NET 9. It runs on .NET 10 and works with OrqueIO 2.1.1 and 2.2.0.
 - Variables arrive typed (`DoubleVariable`, `IntegerVariable`, `StringVariable`, `BooleanVariable`).
   A whole number sent without a type is stored by the engine as an `Integer`, so the example sends the amount as `Double`
   and the handler accepts both.

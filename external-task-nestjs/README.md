@@ -16,7 +16,7 @@ is approved (amount of 1000 or less), and the process ends as approved or needs 
 ## Requirements
 
 - Node.js 22.12 or later (the client is an ES module that the project loads with `require`, which older versions cannot do)
-- A running OrqueIO engine (2.1.1 or 2.2.0) with the REST API and Basic authentication, see below.
+- A running OrqueIO engine (2.2.0, the version used by this repository) with the REST API and Basic authentication, see below.
   By default the application expects `http://localhost:8080/engine-rest` and the user `demo` with the password `demo`.
   Start the engine first: the application stops at startup if it cannot reach it.
 
@@ -78,7 +78,7 @@ and the engine creates an incident that you can see in Cockpit.
 ## Good to know
 
 - The worker uses the Camunda external task client for JavaScript (`camunda-external-task-client-js` 3.1.0).
-  Its last release is from April 2024. It works with OrqueIO 2.1.1 and 2.2.0.
+  Its last release is from April 2024. It works with OrqueIO 2.2.0.
 - Authentication is set with the `interceptors` option. The `use` option is for plugins such as the logger.
 - Variables sent to the engine are typed. A whole JavaScript number is stored as an `Integer` unless you
   send `{ "value": 250, "type": "Double" }`.
